@@ -564,5 +564,19 @@ Item {
             compare(appWindow.currentWallet.address(0, 0), sourcePrimaryAddress)
             closeOpenedWallet()
         }
+
+        function test_zz_pictures_data() {
+            return [{ tag: "wide", width: 1000 }, { tag: "tablet", width: 640 }, { tag: "mobile", width: 480 }]
+        }
+
+        function test_zz_pictures(data) {
+            appWindow.width = data.width
+            showWizardHome()
+            wizardController.wizardStateView.wizardHomeView.restoreWalletButton.menuClicked()
+            tryCompare(wizardController, "wizardState", "wizardRestoreWallet1")
+            wait(700)
+            grabImage(appWindow).save("/tmp/pictures/" + data.tag + "-0-before.png")
+            appWindow.width = 1000
+        }
     }
 }
