@@ -687,5 +687,28 @@ Item {
             verify(!restoreWallet1.trezorSeedCheckbox.checked)
             verify(!wizardController.walletOptionsSeedIsTrezor)
         }
+
+        function test_zz_pictures_data() {
+            return [{ tag: "wide", width: 1000 }, { tag: "tablet", width: 640 }, { tag: "mobile", width: 480 }]
+        }
+
+        function test_zz_pictures(data) {
+            appWindow.width = data.width
+            var page = goToRestorePage()
+            wait(700)
+            grabImage(appWindow).save("/tmp/pictures/" + data.tag + "-1-empty.png")
+            page.trezorSeedCheckbox.toggle()
+            wait(700)
+            grabImage(appWindow).save("/tmp/pictures/" + data.tag + "-2-trezor.png")
+            page.seedInput.text = "all all all all all all all all all all all zoo"
+            page.seedOffsetCheckbox.toggle()
+            page.seedOffset.text = "TREZOR"
+            wait(700)
+            grabImage(appWindow).save("/tmp/pictures/" + data.tag + "-3-wrong.png")
+            page.seedInput.text = "all all all all all all all all all all all all"
+            wait(700)
+            grabImage(appWindow).save("/tmp/pictures/" + data.tag + "-4-right.png")
+            appWindow.width = 1000
+        }
     }
 }
